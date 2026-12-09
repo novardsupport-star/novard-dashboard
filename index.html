@@ -6,110 +6,353 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Novard Dashboard</title>
 <style>
-*{box-sizing:border-box}
-body{
+:root {
+  --bg:#080d19;
+  --panel:#101a2d;
+  --panel2:#14213a;
+  --blue:#3985ff;
+  --text:#edf3ff;
+  --muted:#91a2bd;
+  --border:#22324e;
+}
+* {box-sizing:border-box}
+body {
   margin:0;
-  background:#0b1120;
-  color:#eaf0ff;
+  background:var(--bg);
+  color:var(--text);
   font-family:Arial,sans-serif;
 }
-.sidebar{
+button,select {font:inherit}
+.app {display:flex;min-height:100vh}
+.sidebar {
   width:245px;
-  height:100vh;
-  position:fixed;
-  background:#101a30;
-  padding:25px 18px;
-  border-right:1px solid #1e2c47;
+  background:#0c1425;
+  border-right:1px solid var(--border);
+  padding:25px 17px;
+  display:flex;
+  flex-direction:column;
 }
-.logo{font-size:25px;font-weight:bold;color:#60a5fa;margin-bottom:45px}
-.nav a{
+.logo {font-size:25px;font-weight:800;margin-bottom:35px}
+.logo span {color:var(--blue)}
+.nav-label {
+  color:var(--muted);
+  font-size:11px;
+  letter-spacing:1.5px;
+  margin:15px 10px;
+}
+.nav-item {
   display:block;
-  color:#aab8d0;
+  color:#b9c8df;
   text-decoration:none;
-  padding:14px;
-  border-radius:9px;
-  margin-bottom:7px;
+  padding:13px;
+  border-radius:10px;
+  margin:3px 0;
+  cursor:pointer;
 }
-.nav a.active,.nav a:hover{
-  background:#1d3154;
+.nav-item.active,.nav-item:hover {
+  background:#172a49;
   color:white;
 }
-main{margin-left:245px;padding:35px}
-header{
+.sidebar-bottom {margin-top:auto}
+.main {flex:1;min-width:0;padding:30px}
+.topbar {
   display:flex;
   justify-content:space-between;
   align-items:center;
   gap:15px;
+  margin-bottom:30px;
 }
-h1{font-size:30px}
-.subtitle{color:#91a2bf}
-.login{
-  background:#2563eb;
+h1 {font-size:27px;margin:0 0 8px}
+.subtitle {color:var(--muted);font-size:14px}
+button {
+  border:0;
+  border-radius:10px;
+  padding:12px 17px;
+  cursor:pointer;
+  font-weight:700;
+}
+.primary {background:var(--blue);color:white}
+.secondary {
+  background:#1b2b46;
   color:white;
-  padding:12px 18px;
-  border-radius:9px;
-  text-decoration:none;
+  border:1px solid var(--border);
 }
-.grid{
+.panel {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:15px;
+  padding:21px;
+  margin-bottom:22px;
+}
+.panel h2 {font-size:17px;margin:0 0 12px}
+.server-row {
+  display:flex;
+  align-items:center;
+  gap:15px;
+  flex-wrap:wrap;
+}
+select {
+  background:var(--panel2);
+  color:white;
+  border:1px solid var(--border);
+  padding:12px;
+  border-radius:9px;
+  min-width:220px;
+  max-width:100%;
+}
+.grid {
   display:grid;
   grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-  gap:18px;
-  margin-top:35px;
+  gap:16px;
 }
-.card{
-  background:#121e35;
-  border:1px solid #223454;
+.module {
+  background:var(--panel);
+  border:1px solid var(--border);
   border-radius:14px;
-  padding:23px;
+  padding:20px;
   transition:.2s;
 }
-.card:hover{border-color:#3b82f6;transform:translateY(-3px)}
-.card .icon{font-size:27px}
-.card h3{margin-bottom:8px}
-.card p{color:#91a2bf;font-size:14px}
-.status{color:#60a5fa;font-size:13px}
-@media(max-width:650px){
- .sidebar{width:100%;height:auto;position:relative}
- .logo{margin-bottom:15px}
- main{margin:0;padding:20px}
- header{align-items:flex-start;flex-direction:column}
+.module:hover {
+  border-color:var(--blue);
+  transform:translateY(-2px);
+}
+.module-icon {font-size:25px;margin-bottom:13px}
+.module h3 {margin:0 0 9px;font-size:16px}
+.module p {color:var(--muted);font-size:13px;line-height:1.5}
+.status {
+  display:inline-block;
+  background:#1b2b46;
+  color:#a9c7ff;
+  padding:6px 9px;
+  border-radius:7px;
+  font-size:11px;
+}
+.profile {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  color:#dce8ff;
+  font-size:13px;
+}
+.avatar {
+  width:37px;height:37px;
+  border-radius:50%;
+  background:#263b60;
+  object-fit:cover;
+}
+.hidden {display:none!important}
+.message {color:var(--muted);font-size:14px}
+.footer {color:var(--muted);font-size:12px;margin-top:30px}
+.mobile-menu {display:none}
+@media(max-width:750px) {
+  .sidebar {width:75px;padding:20px 9px}
+  .logo {font-size:18px;text-align:center}
+  .logo small,.nav-label,.nav-text {display:none}
+  .nav-item {text-align:center;font-size:20px;padding:13px 5px}
+  .main {padding:20px 13px}
+  .topbar {align-items:flex-start;flex-direction:column}
+  .server-row {align-items:stretch;flex-direction:column}
+  select {width:100%}
 }
 </style>
 </head>
 <body>
-
+<div class="app">
 <aside class="sidebar">
-  <div class="logo">✦ NOVARD</div>
-  <nav class="nav">
-    <a class="active" href="#">⌂ Dashboard</a>
-    <a href="#">🛡 Moderation</a>
-    <a href="#">👋 Welcome</a>
-    <a href="#">🎫 Tickets</a>
-    <a href="#">🏆 Leveling</a>
-    <a href="#">🎁 Giveaways</a>
-    <a href="#">💾 Backup & Restore</a>
-  </nav>
+  <div class="logo">NOV<span>ARD</span></div>
+
+  <div class="nav-label">MAIN MENU</div>
+  <a class="nav-item active" href="#home">🏠 <span class="nav-text">Dashboard</span></a>
+  <a class="nav-item" href="#modules">🧩 <span class="nav-text">Modules</span></a>
+
+  <div class="nav-label">MANAGEMENT</div>
+  <a class="nav-item" href="#modules">🛡️ <span class="nav-text">Moderation</span></a>
+  <a class="nav-item" href="#modules">👋 <span class="nav-text">Welcome</span></a>
+  <a class="nav-item" href="#modules">🎫 <span class="nav-text">Tickets</span></a>
+  <a class="nav-item" href="#modules">⭐ <span class="nav-text">Leveling</span></a>
+  <a class="nav-item" href="#modules">🎉 <span class="nav-text">Giveaways</span></a>
+  <a class="nav-item" href="#modules">💾 <span class="nav-text">Backup & Restore</span></a>
+
+  <div class="sidebar-bottom">
+    <a class="nav-item" href="https://discord.gg/hWYTAvqQ8e" target="_blank">💬 <span class="nav-text">Support</span></a>
+  </div>
 </aside>
 
-<main>
-  <header>
+<main class="main" id="home">
+  <div class="topbar">
     <div>
       <h1>Dashboard</h1>
-      <p class="subtitle">Manage your Discord servers with Novard.</p>
+      <div class="subtitle">Manage your Discord servers with Novard.</div>
     </div>
-    <a class="login" href="#">Login with Discord</a>
-  </header>
+    <div id="accountArea">
+      <button class="primary" onclick="login()">Login with Discord</button>
+    </div>
+  </div>
 
-  <h2>Modules</h2>
-  <section class="grid">
-    <div class="card"><div class="icon">🛡️</div><h3>Moderation</h3><p>Manage moderation settings.</p><span class="status">Module</span></div>
-    <div class="card"><div class="icon">👋</div><h3>Welcome</h3><p>Configure welcome messages.</p><span class="status">Module</span></div>
-    <div class="card"><div class="icon">🎫</div><h3>Tickets</h3><p>Manage your support system.</p><span class="status">Module</span></div>
-    <div class="card"><div class="icon">🏆</div><h3>Leveling</h3><p>Configure XP and levels.</p><span class="status">Module</span></div>
-    <div class="card"><div class="icon">🎁</div><h3>Giveaways</h3><p>Manage server giveaways.</p><span class="status">Module</span></div>
-    <div class="card"><div class="icon">💾</div><h3>Backup & Restore</h3><p>Protect your configurations.</p><span class="status">Module</span></div>
+  <section class="panel">
+    <h2>Welcome to Novard</h2>
+    <p class="message" id="welcomeText">
+      Connect your Discord account to get started.
+    </p>
+    <div class="profile hidden" id="profile"></div>
   </section>
-</main>
 
+  <section class="panel">
+    <h2>Your Discord servers</h2>
+    <div class="server-row">
+      <select id="serverSelect" disabled>
+        <option>Login to load your servers</option>
+      </select>
+      <span class="message" id="serverMessage">
+        Select a server after signing in.
+      </span>
+    </div>
+  </section>
+
+  <section id="modules">
+    <h2 style="margin-bottom:17px">Novard Modules</h2>
+    <div class="grid">
+      <div class="module">
+        <div class="module-icon">🛡️</div>
+        <h3>Moderation</h3>
+        <p>Manage moderation tools and server safety.</p>
+        <span class="status">Coming soon</span>
+      </div>
+      <div class="module">
+        <div class="module-icon">👋</div>
+        <h3>Welcome</h3>
+        <p>Customize welcome messages for new members.</p>
+        <span class="status">Coming soon</span>
+      </div>
+      <div class="module">
+        <div class="module-icon">🎫</div>
+        <h3>Tickets</h3>
+        <p>Manage your server support ticket system.</p>
+        <span class="status">Coming soon</span>
+      </div>
+      <div class="module">
+        <div class="module-icon">⭐</div>
+        <h3>Leveling</h3>
+        <p>Configure XP and member leveling.</p>
+        <span class="status">Coming soon</span>
+      </div>
+      <div class="module">
+        <div class="module-icon">🎉</div>
+        <h3>Giveaways</h3>
+        <p>Manage giveaways and community events.</p>
+        <span class="status">Coming soon</span>
+      </div>
+      <div class="module">
+        <div class="module-icon">💾</div>
+        <h3>Backup & Restore</h3>
+        <p>Backup and restore supported server settings.</p>
+        <span class="status">Coming soon</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="footer">
+    Novard Dashboard · Version 4.0 · Made for Discord communities.
+  </div>
+</main>
+</div>
+
+<script>
+const AUTH = "https://novard-auth.novardsupport.workers.dev";
+
+function login() {
+  window.location.href = AUTH + "/login";
+}
+
+async function loadAccount() {
+  const accountArea = document.getElementById("accountArea");
+  const welcome = document.getElementById("welcomeText");
+  const profile = document.getElementById("profile");
+  const serverSelect = document.getElementById("serverSelect");
+  const serverMessage = document.getElementById("serverMessage");
+
+  try {
+    const response = await fetch(AUTH + "/api/me", {
+      credentials: "include",
+      cache: "no-store"
+    });
+
+    if (!response.ok) {
+      welcome.textContent = "Connect your Discord account to get started.";
+      return;
+    }
+
+    const data = await response.json();
+    const user = data.user;
+
+    accountArea.innerHTML =
+      '<button class="secondary" onclick="logout()">Logout</button>';
+
+    welcome.textContent = "Welcome back, " +
+      (user.global_name || user.username) + "!";
+
+    profile.classList.remove("hidden");
+
+    const avatar = user.avatar
+      ? `https://cdn.discordapp.com/avatars/${user.id}/${user.avatar}.png?size=64`
+      : "";
+
+    profile.innerHTML =
+      (avatar ? `<img class="avatar" src="${avatar}" alt="Avatar">` : "") +
+      `<span>${escapeHTML(user.global_name || user.username)}</span>`;
+
+    serverSelect.disabled = true;
+    serverSelect.innerHTML = "<option>Loading servers...</option>";
+
+    const guildResponse = await fetch(AUTH + "/api/guilds", {
+      credentials: "include",
+      cache: "no-store"
+    });
+
+    if (!guildResponse.ok) {
+      serverSelect.innerHTML = "<option>Could not load servers</option>";
+      serverMessage.textContent = "Please sign in again if needed.";
+      return;
+    }
+
+    const guildData = await guildResponse.json();
+    serverSelect.innerHTML = "";
+
+    if (!guildData.guilds || guildData.guilds.length === 0) {
+      serverSelect.innerHTML = "<option>No manageable servers found</option>";
+      serverMessage.textContent = "You need suitable server permissions.";
+      return;
+    }
+
+    guildData.guilds.forEach(guild => {
+      const option = document.createElement("option");
+      option.value = guild.id;
+      option.textContent = guild.name;
+      serverSelect.appendChild(option);
+    });
+
+    serverSelect.disabled = false;
+    serverMessage.textContent =
+      guildData.guilds.length + " manageable server(s) found.";
+
+  } catch (error) {
+    welcome.textContent = "Could not connect to Novard Auth.";
+    serverMessage.textContent = "Please try again later.";
+  }
+}
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&":"&amp;", "<":"&lt;", ">":"&gt;",
+    '"':"&quot;", "'":"&#39;"
+  })[char]);
+}
+
+function logout() {
+  window.location.href = AUTH + "/logout";
+}
+
+loadAccount();
+</script>
 </body>
 </html>
