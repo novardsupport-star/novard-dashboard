@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Novard Dashboard</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:#0b1120;
+  color:#eaf0ff;
+  font-family:Arial,sans-serif;
+}
+.sidebar{
+  width:245px;
+  height:100vh;
+  position:fixed;
+  background:#101a30;
+  padding:25px 18px;
+  border-right:1px solid #1e2c47;
+}
+.logo{font-size:25px;font-weight:bold;color:#60a5fa;margin-bottom:45px}
+.nav a{
+  display:block;
+  color:#aab8d0;
+  text-decoration:none;
+  padding:14px;
+  border-radius:9px;
+  margin-bottom:7px;
+}
+.nav a.active,.nav a:hover{
+  background:#1d3154;
+  color:white;
+}
+main{margin-left:245px;padding:35px}
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+}
+h1{font-size:30px}
+.subtitle{color:#91a2bf}
+.login{
+  background:#2563eb;
+  color:white;
+  padding:12px 18px;
+  border-radius:9px;
+  text-decoration:none;
+}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:18px;
+  margin-top:35px;
+}
+.card{
+  background:#121e35;
+  border:1px solid #223454;
+  border-radius:14px;
+  padding:23px;
+  transition:.2s;
+}
+.card:hover{border-color:#3b82f6;transform:translateY(-3px)}
+.card .icon{font-size:27px}
+.card h3{margin-bottom:8px}
+.card p{color:#91a2bf;font-size:14px}
+.status{color:#60a5fa;font-size:13px}
+@media(max-width:650px){
+ .sidebar{width:100%;height:auto;position:relative}
+ .logo{margin-bottom:15px}
+ main{margin:0;padding:20px}
+ header{align-items:flex-start;flex-direction:column}
+}
+</style>
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="logo">✦ NOVARD</div>
+  <nav class="nav">
+    <a class="active" href="#">⌂ Dashboard</a>
+    <a href="#">🛡 Moderation</a>
+    <a href="#">👋 Welcome</a>
+    <a href="#">🎫 Tickets</a>
+    <a href="#">🏆 Leveling</a>
+    <a href="#">🎁 Giveaways</a>
+    <a href="#">💾 Backup & Restore</a>
+  </nav>
+</aside>
+
+<main>
+  <header>
+    <div>
+      <h1>Dashboard</h1>
+      <p class="subtitle">Manage your Discord servers with Novard.</p>
+    </div>
+    <a class="login" href="#">Login with Discord</a>
+  </header>
+
+  <h2>Modules</h2>
+  <section class="grid">
+    <div class="card"><div class="icon">🛡️</div><h3>Moderation</h3><p>Manage moderation settings.</p><span class="status">Module</span></div>
+    <div class="card"><div class="icon">👋</div><h3>Welcome</h3><p>Configure welcome messages.</p><span class="status">Module</span></div>
+    <div class="card"><div class="icon">🎫</div><h3>Tickets</h3><p>Manage your support system.</p><span class="status">Module</span></div>
+    <div class="card"><div class="icon">🏆</div><h3>Leveling</h3><p>Configure XP and levels.</p><span class="status">Module</span></div>
+    <div class="card"><div class="icon">🎁</div><h3>Giveaways</h3><p>Manage server giveaways.</p><span class="status">Module</span></div>
+    <div class="card"><div class="icon">💾</div><h3>Backup & Restore</h3><p>Protect your configurations.</p><span class="status">Module</span></div>
+  </section>
+</main>
+
+</body>
+</html>
